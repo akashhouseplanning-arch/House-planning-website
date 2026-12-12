@@ -1,0 +1,134 @@
+/* Glass effect only: original navy, copper and cream theme stays untouched. */
+:root {
+  --glass-light: rgba(255, 253, 248, 0.56);
+  --glass-light-strong: rgba(255, 253, 248, 0.78);
+  --glass-line: rgba(11, 28, 44, 0.14);
+  --glass-shadow: 0 18px 45px rgba(11, 28, 44, 0.12);
+}
+
+.topbar {
+  background: rgba(248, 245, 238, 0.68);
+  border-color: rgba(11, 28, 44, 0.14);
+  box-shadow: 0 12px 34px rgba(11, 28, 44, 0.1);
+  backdrop-filter: blur(20px) saturate(125%);
+  -webkit-backdrop-filter: blur(20px) saturate(125%);
+}
+
+.topbar.scrolled {
+  background: rgba(248, 245, 238, 0.78);
+  border-color: rgba(189, 129, 68, 0.24);
+}
+
+.service-strip article,
+.service-grid article,
+.values,
+.insights-grid article,
+.legal-grid article,
+.timeline article,
+.project-visual,
+.contact-form,
+.contact-page form,
+.whatsapp-message,
+.cta-band,
+.capability {
+  border: 1px solid var(--glass-line);
+  box-shadow: var(--glass-shadow);
+  backdrop-filter: blur(16px) saturate(120%);
+  -webkit-backdrop-filter: blur(16px) saturate(120%);
+}
+
+.service-strip article,
+.service-grid article,
+.values,
+.insights-grid article {
+  background: var(--glass-light);
+}
+
+.service-strip article:hover,
+.service-grid article:hover,
+.insights-grid article:hover {
+  background: var(--glass-light-strong);
+  border-color: rgba(189, 129, 68, 0.32);
+  box-shadow: 0 22px 46px rgba(11, 28, 44, 0.16);
+}
+
+.legal-grid article {
+  background: rgba(255, 255, 255, 0.055);
+  border-color: rgba(226, 183, 122, 0.24);
+}
+
+.timeline article {
+  background: rgba(255, 253, 248, 0.42);
+  border-bottom-color: var(--glass-line);
+}
+
+.project-visual {
+  border-color: rgba(255, 255, 255, 0.25);
+  box-shadow: 0 18px 38px rgba(11, 28, 44, 0.18);
+}
+
+.portrait-card,
+.cta-band,
+.capability,
+.contact-page,
+.whatsapp-message {
+  border-color: rgba(226, 183, 122, 0.2);
+  box-shadow: 0 20px 52px rgba(7, 24, 39, 0.2);
+  backdrop-filter: blur(16px) saturate(115%);
+  -webkit-backdrop-filter: blur(16px) saturate(115%);
+}
+
+.contact-form,
+.contact-page form {
+  background: rgba(245, 241, 232, 0.68);
+}
+
+.contact-form input,
+.contact-form select,
+.contact-form textarea,
+.contact-page input,
+.contact-page select,
+.contact-page textarea {
+  background: rgba(255, 253, 248, 0.36);
+}
+
+.contact-form input:focus,
+.contact-form select:focus,
+.contact-form textarea:focus,
+.contact-page input:focus,
+.contact-page select:focus,
+.contact-page textarea:focus {
+  background: rgba(255, 253, 248, 0.62);
+}
+
+.popup-overlay,
+.plan-modal-overlay {
+  background: rgba(10, 29, 48, 0.62);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+.contact-popup,
+.plan-modal {
+  box-shadow: 0 28px 80px rgba(7, 24, 39, 0.3);
+  backdrop-filter: blur(20px) saturate(120%);
+  -webkit-backdrop-filter: blur(20px) saturate(120%);
+}
+
+@media (max-width: 900px) {
+  .topbar nav,
+  .topbar.scrolled nav {
+    background: rgba(248, 245, 238, 0.9);
+    border-color: rgba(11, 28, 44, 0.14);
+    box-shadow: 0 18px 34px rgba(11, 28, 44, 0.14);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+  }
+}

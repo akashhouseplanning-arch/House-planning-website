@@ -1,0 +1,151 @@
+:root {
+  --radius-sm: 10px;
+  --radius-md: 16px;
+  --radius-lg: 22px;
+  --shadow-soft: 0 12px 30px rgba(16, 43, 82, 0.1);
+  --shadow-card: 0 20px 48px rgba(16, 43, 82, 0.1);
+}
+
+.quote-btn,
+.primary,
+.instagram-btn,
+.menu-btn,
+.popup-close,
+.plan-modal-close {
+  border-radius: var(--radius-sm);
+}
+
+.quote-btn,
+.primary {
+  min-height: 52px;
+  box-shadow: 0 12px 24px rgba(157, 105, 17, 0.2);
+}
+
+.instagram-btn {
+  box-shadow: 0 8px 20px rgba(16, 43, 82, 0.06);
+}
+
+.hero-stats {
+  border-radius: var(--radius-md) var(--radius-md) 0 0;
+  box-shadow: var(--shadow-card);
+  overflow: hidden;
+}
+
+.intro-grid,
+.home-services,
+.inner-page,
+.experience-page,
+.contact-page {
+  position: relative;
+}
+
+.service-strip,
+.service-grid {
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow-soft);
+}
+
+.service-strip article,
+.service-grid article {
+  background: rgba(255, 253, 248, 0.86);
+}
+
+.service-strip article:hover,
+.service-grid article:hover {
+  box-shadow: 0 16px 34px rgba(16, 43, 82, 0.12);
+}
+
+.portrait-card,
+.project-visual,
+.cta-band,
+.capability,
+.contact-form,
+.contact-page form,
+.whatsapp-message,
+.plan-modal,
+.contact-popup {
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-card);
+}
+
+.portrait-card,
+.project-visual,
+.contact-form,
+.contact-page form,
+.whatsapp-message,
+.plan-modal {
+  overflow: hidden;
+}
+
+.project-visual {
+  box-shadow: var(--shadow-soft);
+}
+
+.values {
+  padding: 0 18px;
+  border: 1px solid rgba(16, 43, 82, 0.12);
+  border-radius: var(--radius-md);
+  background: rgba(255, 253, 248, 0.72);
+}
+
+.values div {
+  padding-top: 26px;
+  padding-bottom: 22px;
+}
+
+.contact-lines,
+.timeline {
+  overflow: hidden;
+  border-radius: var(--radius-md);
+}
+
+.contact-lines a {
+  padding-left: 18px;
+  padding-right: 18px;
+  transition: background-color 0.22s ease, padding 0.22s ease, color 0.22s ease;
+}
+
+.contact-lines a:hover {
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.contact-form input,
+.contact-form select,
+.contact-form textarea,
+.contact-page input,
+.contact-page select,
+.contact-page textarea {
+  border-radius: 7px 7px 0 0;
+  padding: 14px 12px;
+  background: rgba(16, 43, 82, 0.035);
+}
+
+.contact-form input:focus,
+.contact-form select:focus,
+.contact-form textarea:focus,
+.contact-page input:focus,
+.contact-page select:focus,
+.contact-page textarea:focus {
+  background: rgba(189, 134, 27, 0.08);
+}
+
+.popup-overlay,
+.plan-modal-overlay {
+  padding: 28px;
+}
+
+@media (max-width: 600px) {
+  .hero-stats {
+    border-radius: var(--radius-md) var(--radius-md) 0 0;
+  }
+
+  .values {
+    padding: 0 18px;
+  }
+
+  .popup-overlay,
+  .plan-modal-overlay {
+    padding: 14px;
+  }
+}

@@ -1,0 +1,268 @@
+.hero-stats {
+  width: min(820px, 88vw);
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  border-top: 2px solid #d0a13c;
+  background: rgba(255, 253, 248, 0.96);
+  backdrop-filter: blur(12px);
+}
+
+.dimension-flow {
+  width: min(360px, 100%);
+  margin: 28px 0 2px;
+  position: relative;
+}
+
+.dimension-kicker {
+  display: block;
+  color: #d9ab45;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+}
+
+.dimension-stage {
+  height: 58px;
+  margin-top: 8px;
+  position: relative;
+  overflow: hidden;
+}
+
+.dimension-item {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+}
+
+.dimension-item b {
+  color: #fff;
+  font-family: var(--font-accent);
+  font-size: 44px;
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: -0.04em;
+}
+
+.dimension-item small {
+  color: #d9ab45;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+}
+
+.dimension-line {
+  display: block;
+  width: 100%;
+  height: 1px;
+  background: linear-gradient(90deg, #d9ab45, rgba(217, 171, 69, 0));
+}
+
+.hero-stats div {
+  min-height: 96px;
+  padding: 22px 28px;
+  gap: 14px;
+  border-right: 1px solid rgba(16, 43, 82, 0.16);
+}
+
+.hero-stats div:last-child {
+  border-right: 0;
+}
+
+.hero-stats strong {
+  font-family: var(--font-accent);
+  font-size: clamp(28px, 3vw, 38px);
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: -0.04em;
+  white-space: nowrap;
+}
+
+.hero-stats span {
+  max-width: 130px;
+  font-size: 10px;
+  font-weight: 700;
+  line-height: 1.45;
+  letter-spacing: 0.12em;
+}
+
+.service-strip article {
+  min-height: 350px;
+  padding: 28px 26px 30px;
+  display: flex;
+  flex-direction: column;
+}
+
+.service-strip article > span,
+.service-grid article > span,
+.values b {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+}
+
+.service-strip .icon {
+  margin: 42px 0 26px;
+}
+
+.service-strip h3 {
+  margin: 0 0 12px;
+  font-size: 26px;
+  line-height: 1.05;
+}
+
+.service-strip p {
+  max-width: 260px;
+  margin: 0;
+}
+
+.service-grid {
+  border: 1px solid rgba(189, 134, 27, 0.42);
+  box-shadow: 0 20px 55px rgba(16, 43, 82, 0.06);
+}
+
+.service-grid article {
+  min-height: 330px;
+  padding: 34px 44px 30px;
+  position: relative;
+  overflow: hidden;
+}
+
+.service-grid article::after {
+  content: '';
+  width: 42px;
+  height: 3px;
+  background: #d0a13c;
+  position: absolute;
+  left: 44px;
+  bottom: 0;
+  transform: scaleX(0.55);
+  transform-origin: left;
+  transition: transform 0.3s ease;
+}
+
+.service-grid article:hover::after,
+.service-grid article.is-selectable:focus-visible::after {
+  transform: scaleX(1);
+}
+
+.service-grid h2 {
+  max-width: 260px;
+  margin: 68px 0 20px;
+  font-size: clamp(26px, 2.2vw, 34px);
+  line-height: 1.04;
+}
+
+.service-grid p {
+  max-width: 330px;
+  margin: 0;
+}
+
+.service-grid small {
+  margin-top: auto;
+  padding-top: 26px;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+}
+
+.values {
+  column-gap: 24px;
+}
+
+.values div {
+  padding: 30px 24px 12px 0;
+}
+
+.values div + div {
+  padding-left: 24px;
+  border-left: 1px solid rgba(16, 43, 82, 0.14);
+}
+
+.values h3 {
+  margin: 18px 0 8px;
+  font-size: 19px;
+  line-height: 1.15;
+}
+
+.values p {
+  margin: 0;
+  font-size: 14px !important;
+  line-height: 1.55;
+}
+
+@media (max-width: 900px) {
+  .hero-stats {
+    width: calc(100% - 14vw);
+  }
+
+  .hero-stats div {
+    padding: 18px 16px;
+  }
+
+  .service-grid article {
+    padding: 30px 28px 26px;
+  }
+
+  .service-grid article::after {
+    left: 28px;
+  }
+}
+
+@media (max-width: 600px) {
+  .dimension-flow {
+    margin-top: 24px;
+  }
+
+  .dimension-item b {
+    font-size: 36px;
+  }
+
+  .dimension-item small {
+    font-size: 8px;
+  }
+
+  .hero-stats {
+    width: 100%;
+  }
+
+  .hero-stats div {
+    min-height: 82px;
+    padding: 15px 9px;
+    gap: 6px;
+  }
+
+  .hero-stats strong {
+    font-size: 23px;
+  }
+
+  .hero-stats span {
+    font-size: 7px;
+    line-height: 1.35;
+    letter-spacing: 0.08em;
+  }
+
+  .service-strip article {
+    min-height: 280px;
+  }
+
+  .service-grid article {
+    min-height: 290px;
+  }
+
+  .values {
+    gap: 0;
+  }
+
+  .values div,
+  .values div + div {
+    padding: 22px 0;
+    border-left: 0;
+    border-bottom: 1px solid rgba(16, 43, 82, 0.14);
+  }
+
+  .values div:last-child {
+    border-bottom: 0;
+  }
+}

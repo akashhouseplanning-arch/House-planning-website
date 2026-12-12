@@ -1,0 +1,60 @@
+:root {
+  --leaf-radius: 0 26px 0 26px;
+  --leaf-radius-large: 0 34px 0 34px;
+}
+
+.quote-btn,
+.primary,
+.instagram-btn {
+  border-radius: 0 16px 0 16px;
+}
+
+.hero-stats,
+.service-strip,
+.service-grid,
+.values,
+.contact-lines,
+.timeline {
+  border-radius: var(--leaf-radius);
+}
+
+.service-strip article,
+.service-grid article,
+.portrait-card,
+.project-visual,
+.cta-band,
+.capability,
+.contact-form,
+.contact-page form,
+.whatsapp-message,
+.plan-modal,
+.contact-popup {
+  border-radius: var(--leaf-radius-large);
+}
+
+.service-strip article:hover,
+.service-grid article:hover,
+.project-grid article:hover .project-visual {
+  border-radius: 0 42px 0 42px;
+}
+
+.popup-close,
+.plan-modal-close {
+  border-radius: 0 14px 0 14px;
+}
+
+.contact-form input,
+.contact-form select,
+.contact-form textarea,
+.contact-page input,
+.contact-page select,
+.contact-page textarea {
+  border-radius: 0 8px 0 8px;
+}
+
+@media (max-width: 600px) {
+  :root {
+    --leaf-radius: 0 20px 0 20px;
+    --leaf-radius-large: 0 26px 0 26px;
+  }
+}
