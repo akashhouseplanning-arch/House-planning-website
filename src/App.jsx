@@ -20,6 +20,7 @@ import './glassmorphism.css'
 
 gsap.registerPlugin(ScrollTrigger)
 import FirstScrollContactPopup from './components/contact/FirstScrollContactPopup'
+import PushPermissionPrompt from './components/contact/PushPermissionPrompt'
 import Footer from './components/layout/Footer'
 import Header from './components/layout/Header'
 import About from './pages/About'
@@ -164,6 +165,7 @@ function App() {
       <Legal />
       <Footer />
       <FirstScrollContactPopup isOpen={showContactPopup} onClose={() => setShowContactPopup(false)} />
+      <PushPermissionPrompt />
     </div>
   )
 }
