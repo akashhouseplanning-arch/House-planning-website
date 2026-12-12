@@ -10,7 +10,7 @@ export function useSiteData(endpoint, fallbackData) {
     apiGet(endpoint)
       .then((res) => {
         if (!active) return
-        if (Array.isArray(res) && res.length > 0) {
+        if ((Array.isArray(res) && res.length > 0) || (res && typeof res === 'object' && !Array.isArray(res))) {
           setData(res)
           requestAnimationFrame(() => ScrollTrigger.refresh())
         }

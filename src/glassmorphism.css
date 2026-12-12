@@ -132,3 +132,14 @@
     -webkit-backdrop-filter: none !important;
   }
 }
+
+/* Never hide the first screen while the browser or deployment is warming up. */
+.page-enter > *,
+.hero-copy > *,
+.hero-stats,
+.scroll-cue {
+  animation: none !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+  transform: none !important;
+}
