@@ -55,16 +55,15 @@ function App() {
       const introTimeline = gsap.timeline({ defaults: { ease: 'power3.out' } })
 
       introTimeline
-        .from('.topbar', { y: -24, autoAlpha: 0, duration: 0.7 })
-        .from('.hero-copy > *', { y: 26, autoAlpha: 0, duration: 0.65, stagger: 0.08 }, '-=0.35')
-        .from('.hero-stats', { y: 24, autoAlpha: 0, duration: 0.7 }, '-=0.35')
-        .from('.scroll-cue', { autoAlpha: 0, duration: 0.5 }, '-=0.25')
+        .from('.topbar', { y: -24, duration: 0.7 })
+        .from('.hero-copy > *', { y: 26, duration: 0.65, stagger: 0.08 }, '-=0.35')
+        .from('.hero-stats', { y: 24, duration: 0.7 }, '-=0.35')
+        .from('.scroll-cue', { y: 8, duration: 0.5 }, '-=0.25')
 
       gsap.utils.toArray('.intro-grid > div, .section-head, .page-title, .about-layout, .cta-band, .capability, .contact-intro, .contact-page form').forEach(
         (element) => {
           gsap.from(element, {
             y: 38,
-            autoAlpha: 0,
             duration: 0.85,
             ease: 'power2.out',
             scrollTrigger: { trigger: element, start: 'top 84%', once: true },
@@ -76,7 +75,6 @@ function App() {
         (element, index) => {
           gsap.from(element, {
             y: 28,
-            autoAlpha: 0,
             duration: 0.7,
             delay: (index % 4) * 0.06,
             ease: 'power2.out',
@@ -88,7 +86,6 @@ function App() {
       gsap.utils.toArray('.insights-grid article, .legal-grid article').forEach((element, index) => {
         gsap.from(element, {
           y: 28,
-          autoAlpha: 0,
           duration: 0.7,
           delay: (index % 3) * 0.08,
           ease: 'power2.out',
