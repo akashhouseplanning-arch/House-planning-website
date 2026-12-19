@@ -1,10 +1,24 @@
 import Icon from '../common/Icon'
 import { pages } from '../../data/navigation'
 import logo from '../../assets/akash-house-planning-logo.png'
+import { useEffect, useRef } from 'react'
 
-export default function Header({ activePage, isMenuOpen, isScrolled, onNavigate, onToggleMenu }) {
+export default function Header({ activePage, isMenuOpen, isScrolled, onNavigate, onToggleMenu, onCloseMenu }) {
+  const headerRef = useRef(null)
+
+  useEffect(() => {
+    if (!isMenuOpen) return undefined
+
+    const closeOnOutsideTap = (event) => {
+      if (!headerRef.current?.contains(event.target)) onCloseMenu()
+    }
+
+    document.addEventListener('pointerdown', closeOnOutsideTap)
+    return () => document.removeEventListener('pointerdown', closeOnOutsideTap)
+  }, [isMenuOpen, onCloseMenu])
+
   return (
-    <header className={`topbar${isScrolled ? ' scrolled' : ''}`}>
+    <header ref={headerRef} className={`topbar${isScrolled ? ' scrolled' : ''}`}>
       <button className="brand" onClick={() => onNavigate('home')} aria-label="Go home">
         <img className="brand-logo" src={logo} alt="Akash House Planning logo" />
         <span>

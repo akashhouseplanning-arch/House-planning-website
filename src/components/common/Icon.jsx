@@ -37,9 +37,17 @@ const paths = {
   ),
   instagram: (
     <>
-      <rect x="3" y="3" width="18" height="18" rx="5" />
-      <circle cx="12" cy="12" r="4" />
-      <circle cx="17.5" cy="6.5" r=".8" fill="currentColor" stroke="none" />
+      <defs>
+        <linearGradient id="instagram-logo-gradient" x1="3" y1="21" x2="21" y2="3" gradientUnits="userSpaceOnUse">
+          <stop stopColor="#f9ce34" />
+          <stop offset=".42" stopColor="#ee2a7b" />
+          <stop offset="1" stopColor="#6228d7" />
+        </linearGradient>
+      </defs>
+      <rect x="2.5" y="2.5" width="19" height="19" rx="5.5" fill="url(#instagram-logo-gradient)" stroke="none" />
+      <rect x="6.5" y="6.5" width="11" height="11" rx="3.5" fill="none" stroke="#fff" strokeWidth="1.7" />
+      <circle cx="12" cy="12" r="2.7" fill="none" stroke="#fff" strokeWidth="1.7" />
+      <circle cx="16.5" cy="7.8" r="1" fill="#fff" stroke="none" />
     </>
   ),
   close: <path d="M6 6l12 12M18 6 6 18" />,

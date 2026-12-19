@@ -1,13 +1,28 @@
-import { useMemo, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import Icon from '../common/Icon'
-import { getWhatsAppUrl } from '../../data/contactDetails'
+import { apiGet } from '../../api/client'
+import { whatsappPhone as fallbackPhone } from '../../data/contactDetails'
 
 const defaultMessage =
   'Hello Akash House Planning, I want to discuss a house design/construction project. Please contact me.'
 
 export default function WhatsAppMessage() {
   const [message, setMessage] = useState(defaultMessage)
-  const whatsappUrl = useMemo(() => getWhatsAppUrl(message), [message])
+  const [phone, setPhone] = useState(fallbackPhone)
+
+  useEffect(() => {
+    apiGet('/settings')
+      .then((settings) => {
+        if (settings?.whatsappPhone) setPhone(settings.whatsappPhone)
+        if (settings?.defaultWhatsappMessage) setMessage(settings.defaultWhatsappMessage)
+      })
+      .catch(() => {})
+  }, [])
+
+  const whatsappUrl = useMemo(
+    () => `https://wa.me/${phone.replace(/\D/g, '')}?text=${encodeURIComponent(message)}`,
+    [message, phone],
+  )
 
   return (
     <section className="whatsapp-message" aria-labelledby="whatsapp-message-title">

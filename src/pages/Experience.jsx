@@ -4,6 +4,10 @@ import { capabilities, experienceSteps as fallbackExperienceSteps } from '../dat
 
 export default function Experience({ go }) {
   const experienceSteps = useSiteData('/experience', fallbackExperienceSteps)
+  const siteSettings = useSiteData('/settings', { capabilities })
+  const liveCapabilities = Array.isArray(siteSettings?.capabilities) && siteSettings.capabilities.length > 0
+    ? siteSettings.capabilities
+    : capabilities
   return (
     <section className="inner-page experience-page">
       <div className="page-title split">
@@ -38,7 +42,7 @@ export default function Experience({ go }) {
           <h2>Concept - Drawing - Model - Quantity - Site</h2>
         </div>
         <div className="cap-list">
-          {capabilities.map((capability) => (
+          {liveCapabilities.map((capability) => (
             <span key={capability}>
               <Icon type="check" />
               {capability}

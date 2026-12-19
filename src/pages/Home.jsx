@@ -2,13 +2,15 @@ import { useLayoutEffect, useRef } from 'react'
 import { gsap } from 'gsap'
 import Icon from '../components/common/Icon'
 import SectionHead from '../components/common/SectionHead'
-import { services } from '../data/services'
+import { useSiteData } from '../api/useSiteData'
+import { services as fallbackServices } from '../data/services'
 import heroImage from '../assets/house-hero.png'
 
 const serviceIcons = ['plan', 'cube', 'check', 'pin']
 
 export default function Home({ go }) {
   const dimensionFlowRef = useRef(null)
+  const services = useSiteData('/services', fallbackServices)
 
   useLayoutEffect(() => {
     const context = gsap.context(() => {

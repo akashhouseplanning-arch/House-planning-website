@@ -90,7 +90,7 @@
 .legal-page {
   padding: 74px 7vw 56px;
   color: #e8e9e2;
-  background: linear-gradient(135deg, #102b42 0%, #071827 100%);
+  background: linear-gradient(135deg, #153c58 0%, #0a2237 58%, #061827 100%);
 }
 
 .legal-heading {
@@ -115,7 +115,17 @@
   padding: 24px 26px 26px;
   border: 1px solid rgba(226, 183, 122, 0.24);
   border-radius: 0 24px 0 24px;
-  background: rgba(255, 255, 255, 0.045);
+  background: linear-gradient(145deg, rgba(34, 76, 104, 0.9), rgba(20, 52, 76, 0.82));
+  box-shadow: 0 18px 36px rgba(3, 15, 27, 0.22);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  transition: transform 0.25s ease, border-color 0.25s ease, background 0.25s ease;
+}
+
+.legal-grid article:hover {
+  transform: translateY(-5px);
+  border-color: rgba(226, 183, 122, 0.52);
+  background: linear-gradient(145deg, rgba(43, 91, 120, 0.96), rgba(23, 59, 84, 0.9));
 }
 
 .legal-grid article > span {
@@ -133,7 +143,7 @@
 
 .legal-grid p {
   margin: 0;
-  color: #b7c1c0;
+  color: #e1e9e6;
   font-size: 13px;
   line-height: 1.75;
 }
@@ -141,6 +151,8 @@
 footer {
   display: block;
   padding: 44px 7vw 24px;
+  background: #061522;
+  border-top: 1px solid rgba(226, 183, 122, 0.2);
 }
 
 .footer-main {
@@ -156,7 +168,7 @@ footer {
 
 .footer-main p {
   margin: 16px 0 0;
-  color: #9faeae;
+  color: #c5d1cf;
   font-size: 13px;
   line-height: 1.7;
 }
@@ -182,7 +194,7 @@ footer {
 }
 
 .footer-links a {
-  color: #c5ceca;
+  color: #e0e8e5;
   font-size: 12px;
   text-decoration: none;
   transition: color 0.2s ease, transform 0.2s ease;
@@ -203,7 +215,7 @@ footer {
 }
 
 .footer-bottom small {
-  color: #7f9294;
+  color: #aebfbe;
   font-size: 9px;
 }
 

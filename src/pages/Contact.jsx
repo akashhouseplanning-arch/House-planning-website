@@ -1,9 +1,21 @@
+import { useEffect, useState } from 'react'
 import ContactForm from '../components/contact/ContactForm'
 import WhatsAppMessage from '../components/contact/WhatsAppMessage'
 import Icon from '../components/common/Icon'
-import { getWhatsAppUrl } from '../data/contactDetails'
+import { apiGet } from '../api/client'
+import { whatsappPhone as fallbackPhone } from '../data/contactDetails'
 
 export default function Contact() {
+  const [settings, setSettings] = useState({})
+
+  useEffect(() => {
+    apiGet('/settings').then((data) => setSettings(data || {})).catch(() => {})
+  }, [])
+
+  const phone = settings.whatsappPhone || fallbackPhone
+  const email = settings.email || 'akash.houseplanning@gmail.com'
+  const whatsappUrl = `https://wa.me/${phone.replace(/\D/g, '')}?text=${encodeURIComponent('Hello Akash House Planning, I want to discuss a house project.')}`
+
   return (
     <section className="contact-page">
       <div className="contact-intro">
@@ -16,21 +28,30 @@ export default function Contact() {
         <p>Share your plot size, location and requirements. I'll help you understand the right next step.</p>
 
         <div className="contact-lines">
-          <a href="mailto:akash.houseplanning@gmail.com">
+          <a href={`mailto:${email}`}>
             <Icon type="mail" />
             <span>
               <small>EMAIL</small>
-              akash.houseplanning@gmail.com
+              {email}
             </span>
           </a>
-          <a href="tel:+919171780508">
+          <a href={`tel:+${phone.replace(/\D/g, '')}`}>
             <Icon type="phone" />
             <span>
               <small>CALL</small>
-              +91 91717 80508
+              +{phone}
             </span>
           </a>
-          <a href={getWhatsAppUrl()} target="_blank" rel="noreferrer">
+          {settings.address && (
+            <div className="contact-line-static">
+              <Icon type="pin" />
+              <span>
+                <small>OFFICE</small>
+                {settings.address}
+              </span>
+            </div>
+          )}
+          <a href={whatsappUrl} target="_blank" rel="noreferrer">
             <Icon type="message" />
             <span>
               <small>WHATSAPP</small>

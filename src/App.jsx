@@ -138,6 +138,7 @@ function App() {
         isScrolled={isHeaderScrolled}
         onNavigate={go}
         onToggleMenu={() => setMenu((isOpen) => !isOpen)}
+        onCloseMenu={() => setMenu(false)}
       />
       <main className="page-enter">
         <div id="home" data-page-section>
