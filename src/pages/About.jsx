@@ -22,14 +22,14 @@ export default function About({ go }) {
         <div className="story">
           <h2>Hello, I'm the engineer behind Akash House Planning.</h2>
           <p>
-            With over two years of hands-on experience in civil engineering and field execution, I understand
+            With over three years of hands-on experience in civil engineering and field execution, I understand
             what happens beyond the drawing board. My work brings together practical planning, buildable
             detailing and contemporary design.
           </p>
           <p>
-            I work across 2D floor planning, 3D elevations, 5D visualization, structural planning, quantity
-            estimation and site coordination - giving clients one clear design direction from concept to
-            construction.
+            I work across 2D floor planning, 3D elevations, structural drawings, electrical drawings, plumbing
+            drawings, 5D visualization, quantity estimation and site coordination - giving clients one clear
+            design direction from concept to construction.
           </p>
 
           <div className="values">

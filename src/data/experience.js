@@ -12,7 +12,7 @@ export const experienceSteps = [
   {
     period: 'CORE SKILLS',
     title: 'Software & Delivery',
-    description: 'AutoCAD | Structural Planning | 2D/3D/5D Design | BOQ | Site Management',
+    description: 'Software: AutoCAD | ArchiCAD | Revit | 3ds Max | SketchUp. Delivery: 2D/3D/5D design | Structural planning | Electrical drawings | Plumbing drawings | Working drawings | BOQ.',
   },
 ]
 
