@@ -202,6 +202,214 @@
   color: #e29460;
 }
 
+.why-choose {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding: clamp(42px, 5vw, 68px) 6vw clamp(48px, 5vw, 70px);
+  background: linear-gradient(135deg, #edf2f1 0%, #f8f5ee 54%, #e7edf0 100%);
+}
+
+.why-choose::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  background-image: linear-gradient(90deg, rgba(246, 243, 237, .93), rgba(246, 243, 237, .78)), var(--why-image);
+  background-size: cover;
+  background-position: center;
+  opacity: .42;
+}
+
+.why-choose::after {
+  content: '';
+  position: absolute;
+  left: -100px;
+  bottom: -180px;
+  z-index: -1;
+  width: 420px;
+  height: 420px;
+  border: 1px solid rgba(189, 129, 68, .2);
+  border-radius: 50%;
+  box-shadow: 0 0 0 38px rgba(189, 129, 68, .05), 0 0 0 76px rgba(189, 129, 68, .035);
+}
+
+.why-choose-heading {
+  position: relative;
+  isolation: isolate;
+  max-width: 760px;
+  margin: 0 auto 28px;
+  padding: clamp(24px, 3vw, 34px) 20px;
+  text-align: center;
+  overflow: hidden;
+  border: 1px solid rgba(16, 43, 82, .1);
+  border-radius: 0 24px 0 24px;
+  background: rgba(255, 253, 248, .55);
+  box-shadow: 0 16px 34px rgba(16, 43, 82, .08);
+  backdrop-filter: blur(8px);
+}
+
+.why-choose-heading::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background-image: linear-gradient(90deg, rgba(246, 243, 237, .9), rgba(246, 243, 237, .68)), var(--why-image);
+  background-size: cover;
+  background-position: center 42%;
+  filter: saturate(.72) blur(1px);
+  opacity: .35;
+  transform: scale(1.04);
+}
+
+.why-choose-heading h2 {
+  margin: 0;
+  color: var(--ink);
+  font: 300 clamp(36px, 4.4vw, 64px)/1.05 Manrope;
+  letter-spacing: -.05em;
+}
+
+.why-choose-heading h2 i {
+  color: var(--orange);
+  font-family: Georgia, serif;
+  font-weight: 400;
+}
+
+.why-choose-heading p {
+  max-width: 520px;
+  margin: 14px auto 0;
+  color: #5e6664;
+  font-size: 15px;
+  line-height: 1.7;
+}
+
+.why-stats {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 14px;
+  max-width: 1120px;
+  margin: 0 auto;
+}
+
+.why-stat {
+  min-height: 92px;
+  padding: 15px 12px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  border: 1px solid rgba(16, 43, 82, .12);
+  border-radius: 11px;
+  background: rgba(255, 253, 248, .86);
+  box-shadow: 0 12px 24px rgba(16, 43, 82, .08);
+  backdrop-filter: blur(12px);
+}
+
+.why-stat strong {
+  color: var(--ink);
+  font-size: clamp(20px, 2.4vw, 29px);
+  line-height: 1;
+}
+
+.why-stat span {
+  max-width: 145px;
+  margin-top: 7px;
+  color: #5e6664;
+  font-size: 10px;
+  line-height: 1.35;
+}
+
+.why-reasons {
+  max-width: 900px;
+  margin: 28px auto 0;
+  padding: clamp(28px, 4vw, 42px);
+  border: 1px solid rgba(16, 43, 82, .12);
+  border-radius: 0 24px 0 24px;
+  background: rgba(255, 253, 248, .88);
+  box-shadow: 0 22px 48px rgba(16, 43, 82, .12);
+  backdrop-filter: blur(18px);
+}
+
+.why-reasons-heading {
+  text-align: center;
+}
+
+.why-reasons-heading h3 {
+  margin: 2px 0 25px;
+  color: var(--ink);
+  font: 400 clamp(22px, 2.5vw, 30px)/1.2 Manrope;
+}
+
+.why-reason-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+
+.why-reason {
+  min-height: 55px;
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 12px 14px;
+  border: 1px solid rgba(16, 43, 82, .07);
+  border-radius: 8px;
+  background: rgba(231, 239, 248, .7);
+  color: var(--ink);
+  font-size: 12px;
+  line-height: 1.45;
+}
+
+.why-reason .icon {
+  width: 17px;
+  flex: 0 0 17px;
+  color: #2861d5;
+  stroke-width: 2.4;
+}
+
+.why-reasons > .primary {
+  margin: 28px auto 0;
+}
+
+@media (max-width: 900px) {
+  .why-stats {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+  .why-choose {
+    padding: 34px 7vw 40px;
+  }
+
+  .why-choose-heading h2 {
+    font-size: 39px;
+  }
+
+  .why-stats {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+  }
+
+  .why-stat {
+    min-height: 84px;
+  }
+
+  .why-reasons {
+    padding: 26px 18px;
+  }
+
+  .why-reason-grid {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+
+  .why-reason {
+    min-height: 51px;
+  }
+}
+
 .floating-whatsapp {
   position: fixed;
   right: 24px;

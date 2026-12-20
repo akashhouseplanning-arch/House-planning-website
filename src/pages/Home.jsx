@@ -8,6 +8,17 @@ import heroImage from '../assets/house-hero.png'
 
 const serviceIcons = ['plan', 'cube', 'check', 'pin']
 
+const whyReasons = [
+  'Practical, buildable planning shaped around your plot',
+  'Vastu-aware layouts tailored to your family lifestyle',
+  '3D visualization before construction decisions begin',
+  'Structural, electrical and plumbing drawing coordination',
+  'Clear quantities and BOQ support for better cost clarity',
+  'Detailed working drawings that help execution on site',
+  'Direct communication with one clear design direction',
+  'Support from the first brief through site coordination',
+]
+
 export default function Home({ go }) {
   const dimensionFlowRef = useRef(null)
   const services = useSiteData('/services', fallbackServices)
@@ -149,6 +160,44 @@ export default function Home({ go }) {
         <button className="primary dark" onClick={() => go('services')}>
           View all services <Icon type="arrow" />
         </button>
+      </section>
+
+      <section className="why-choose" style={{ '--why-image': `url(${heroImage})` }}>
+        <div className="why-choose-heading">
+          <span className="eyebrow">WHY AKASH HOUSE PLANNING</span>
+          <h2>
+            A clearer way to move from
+            <br />
+            <i>idea to buildable home.</i>
+          </h2>
+          <p>Building trust through practical design, coordinated drawings and honest project clarity.</p>
+        </div>
+
+        <div className="why-stats" aria-label="Akash House Planning highlights">
+          <div className="why-stat"><strong>3+</strong><span>Years of field experience</span></div>
+          <div className="why-stat"><strong>50+</strong><span>Plans & site assignments</span></div>
+          <div className="why-stat"><strong>2D–5D</strong><span>Complete design capability</span></div>
+          <div className="why-stat"><strong>6</strong><span>Core service areas</span></div>
+          <div className="why-stat"><strong>1</strong><span>Clear design direction</span></div>
+        </div>
+
+        <div className="why-reasons">
+          <div className="why-reasons-heading">
+            <span className="eyebrow">THE AKASH DIFFERENCE</span>
+            <h3>Reasons to choose a practical design partner</h3>
+          </div>
+          <div className="why-reason-grid">
+            {whyReasons.map((reason) => (
+              <div className="why-reason" key={reason}>
+                <Icon type="check" />
+                <span>{reason}</span>
+              </div>
+            ))}
+          </div>
+          <button className="primary dark" onClick={() => go('experience')}>
+            Explore the workflow <Icon type="arrow" />
+          </button>
+        </div>
       </section>
     </>
   )
